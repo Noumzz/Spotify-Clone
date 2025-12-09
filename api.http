@@ -1,0 +1,20 @@
+GET http://localhost:3000
+
+###
+GET http://localhost:3000/songs
+###
+GET http://localhost:3000/songs/123
+###
+Post http://localhost:3000/songs
+Content-Type: application/json
+
+{
+    "title": "Karay Aday Aik Ga Bot",
+    "artists": ["Jabir"],
+    "releaseDate": "2024-11-23",
+    "duration": "06:55"
+}
+###
+Put http://localhost:3000/songs/1
+###
+DELETE  http://localhost:3000/songs/1
