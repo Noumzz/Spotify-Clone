@@ -1,35 +1,47 @@
+import { connection } from './../common/middleware/constants/connection';
 import {
   Body,
   Controller,
+  DefaultValuePipe,
   Delete,
   Get,
   HttpException,
   HttpStatus,
+  Inject,
   Param,
   ParseIntPipe,
   Post,
   Put,
+  Query,
+  Req,
+  UseGuards,
 } from '@nestjs/common';
 import { SongsService } from './songs.service';
 import { CreateSongDTO } from './dto/create-song.dto';
-import { error } from 'console';
+import type { Connection } from 'src/common/middleware/constants/connection';
+import { Song } from './dto/song.entity';
+import { EditSongDto } from './dto/edit-song.dto';
+import { Pagination } from 'nestjs-typeorm-paginate';
+import { ArtistGuard } from 'src/auth/artist-guard';
 
 @Controller('songs')
 export class SongsController {
-  constructor(private songsServie: SongsService) {}
+  constructor(
+    private songsServie: SongsService,
+    @Inject('CONNECTION')
+    private connection: Connection,
+  ) {
+    //console.log(this.connection);
+  }
   @Get()
-  getSongs() {
-    try {
-      return this.songsServie.findAll();
-    } catch (e) {
-      throw new HttpException(
-        'Server Error',
-        HttpStatus.INTERNAL_SERVER_ERROR,
-        {
-          cause: e,
-        },
-      );
-    }
+  getSongs(
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe)
+    page: number = 1,
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe)
+    limit: number = 10,
+  ): Promise<Pagination<Song>> {
+    limit = limit > 100 ? 100 : limit;
+    return this.songsServie.paginate({ page, limit });
   }
 
   @Get(':id')
@@ -40,21 +52,23 @@ export class SongsController {
     )
     id: number,
   ) {
-    return `Get Song by id type ${typeof id}`;
+    return this.songsServie.findOne(id);
   }
 
   @Post()
-  addSong(@Body() dto: CreateSongDTO) {
+  @UseGuards(ArtistGuard)
+  addSong(@Body() dto: CreateSongDTO, @Req() request) {
+    console.log('User', request.user);
     return this.songsServie.create(dto);
   }
 
   @Put(':id')
-  editSong() {
-    return 'Edit Song';
+  editSong(@Param('id') id: number, @Body() dto: EditSongDto) {
+    return this.songsServie.editSong(id, dto);
   }
 
   @Delete(':id')
-  deleteSong() {
-    return 'DeleteSong';
+  deleteSong(@Param('id') id: number) {
+    return this.songsServie.remove(id);
   }
 }

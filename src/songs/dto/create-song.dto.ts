@@ -4,6 +4,8 @@ import {
   IsDateString,
   IsMilitaryTime,
   IsNotEmpty,
+  IsNumber,
+  IsOptional,
   IsString,
 } from 'class-validator';
 
@@ -14,14 +16,18 @@ export class CreateSongDTO {
 
   @IsNotEmpty()
   @IsArray()
-  @IsString({ each: true })
-  readonly artists: string[];
+  @IsNumber({}, { each: true })
+  readonly artists: number[];
 
   @IsNotEmpty()
   @IsDateString()
-  readonly releaseDate: Date;
+  readonly releasedDate: Date;
 
   @IsNotEmpty()
   @IsMilitaryTime()
   readonly duration: Date;
+
+  @IsString()
+  @IsOptional()
+  readonly lyrics: string;
 }

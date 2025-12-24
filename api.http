@@ -2,19 +2,62 @@ GET http://localhost:3000
 
 ###
 GET http://localhost:3000/songs
+
+
 ###
-GET http://localhost:3000/songs/123
+GET http://localhost:3000/songs/1
 ###
 Post http://localhost:3000/songs
 Content-Type: application/json
 
 {
-    "title": "Karay Aday Aik Ga Bot",
-    "artists": ["Jabir"],
-    "releaseDate": "2024-11-23",
-    "duration": "06:55"
+    "title": "Song 1-4",
+    "artists": [1,4],
+    "releasedDate": "2025-12-26",
+    "duration": "06:55",
+    "lyrics": "Karay adiak ga bot karay adaik ga bot"
 }
 ###
-Put http://localhost:3000/songs/1
+Put http://localhost:3000/songs/14
+Content-Type: application/json
+
+{
+    "title": "Song 1-4",
+    "artists": [1,4],
+    "releasedDate": "2025-12-26",
+    "duration": "06:55",
+    "lyrics": "Karay adiak ga bot karay adaik ga bot"
+}
+
 ###
 DELETE  http://localhost:3000/songs/1
+
+###
+POST http://localhost:3000/playlists
+Content-Type: application/json
+
+{
+    "name": "Playlist 1",
+    "songs": [3,4],
+    "user":2
+
+}
+
+###
+POST http://localhost:3000/auth/signup
+Content-Type: application/json
+
+{
+    "firstName": "Nouman",
+    "lastName": "Ali",
+    "email": "nouman@gmail.com",
+    "password": "123"
+}
+
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+    "email": "nouman@gmail.com",
+    "password": "123"
+}
